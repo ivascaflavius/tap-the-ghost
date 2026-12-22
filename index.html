@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#04050d">
+<meta name="description" content="A spooky tap-the-bad-guys arcade game set in a haunted manor.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tap the Ghost">
 <title>Tap the Ghost</title>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👻</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 </head>
 <body>
-<div id="stars"></div>
 
 <!-- ============ CHARACTER SPRITE SHEET (referenced document-wide) ============ -->
 <svg id="spritesheet" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -230,147 +236,52 @@
       <circle cx="37.5" cy="47" r="1.6" fill="#16181c"/>
       <circle cx="42.5" cy="47" r="1.6" fill="#16181c"/>
     </symbol>
+
+    <!-- ===== UI ICONS (24×24, single-colour ones follow currentColor) ===== -->
+    <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21.5 C 4 15 1.5 10.5 3.5 6.5 C 5.5 2.8 10.2 3 12 7 C 13.8 3 18.5 2.8 20.5 6.5 C 22.5 10.5 20 15 12 21.5 Z" fill="url(#gHeart)" stroke="#4a0a16" stroke-width="1.4"/><ellipse cx="7.8" cy="8.2" rx="1.8" ry="2.4" fill="#ffd9e2" opacity="0.8"/></symbol>
+    <symbol id="ic-heartbreak" viewBox="0 0 24 24"><path d="M12 21.5 C 4 15 1.5 10.5 3.5 6.5 C 5.5 2.8 10.2 3 12 7 C 13.8 3 18.5 2.8 20.5 6.5 C 22.5 10.5 20 15 12 21.5 Z" fill="url(#gHeart)" stroke="#4a0a16" stroke-width="1.4"/><path d="M12 6 L 9.5 10 L 14 12.5 L 10.5 16 L 12 21" fill="none" stroke="#2a060c" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12.5 1.5 C 13.5 6 19.5 8.5 19.5 15 A 7.5 7.5 0 0 1 4.5 15 C 4.5 11.5 6.5 9.8 7.5 7 C 9 8 9.6 9.2 9.7 10.5 C 11.8 8.5 12.8 5.5 12.5 1.5 Z" fill="#f0672a" stroke="#4a1a05" stroke-width="1.2"/><path d="M12.3 11 C 13 13.5 16 14.5 16 17.5 A 4 4 0 0 1 8 17.5 C 8 15 11.5 14 12.3 11 Z" fill="#ffd75e"/></symbol>
+    <symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M14 1.5 L 4.5 13.5 L 11 13.5 L 9 22.5 L 19.5 9.5 L 13 9.5 Z" fill="#ffe27a" stroke="#6b5312" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M15 2.5 A 9.8 9.8 0 1 0 21.5 16.5 A 8.5 8.5 0 0 1 15 2.5 Z" fill="#ffe9ad" stroke="#6b5312" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="12" r="1.6" fill="#d4c07a"/><circle cx="11.5" cy="17" r="1.1" fill="#d4c07a"/></symbol>
+    <symbol id="ic-bloodmoon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#c8402e" stroke="#4a0a0a" stroke-width="1.4"/><circle cx="8.5" cy="9" r="2" fill="#93281c"/><circle cx="15" cy="14.5" r="1.7" fill="#93281c"/><circle cx="14" cy="7.5" r="1" fill="#93281c"/></symbol>
+    <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2 L 15 8.8 L 22.3 9.6 L 16.8 14.5 L 18.4 21.8 L 12 18 L 5.6 21.8 L 7.2 14.5 L 1.7 9.6 L 9 8.8 Z" fill="#ffd75e" stroke="#6b5312" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-skull" viewBox="0 0 24 24"><path d="M12 2 C 6 2 3 6 3 10.8 C 3 14 4.6 15.8 6.5 16.8 L 6.5 21 L 17.5 21 L 17.5 16.8 C 19.4 15.8 21 14 21 10.8 C 21 6 18 2 12 2 Z" fill="#e8e8ee" stroke="#2a2a35" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8.3" cy="11" r="2.5" fill="#16161d"/><circle cx="15.7" cy="11" r="2.5" fill="#16161d"/><path d="M12 13.6 L 10.8 16 L 13.2 16 Z" fill="#16161d"/><path d="M10 18.5 V 21 M 14 18.5 V 21" stroke="#2a2a35" stroke-width="1.2"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 1.8 L 20.5 5 V 11 C 20.5 16.5 17 20.5 12 22.4 C 7 20.5 3.5 16.5 3.5 11 V 5 Z" fill="#3f7f9a" stroke="#c9a227" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 4.6 V 19.5 C 15.6 17.8 18 15 18 11 V 6.8 Z" fill="#6fb6cf"/></symbol>
+    <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#c23a2e" stroke="#4a0a0a" stroke-width="1.2"/><circle cx="12" cy="12" r="6.6" fill="#f4f0e0"/><circle cx="12" cy="12" r="3.3" fill="#c23a2e"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.8" fill="#f4ecd0" stroke="#c9a227" stroke-width="2.2"/><path d="M12 8 V 13 L 15.5 15" stroke="#2a2210" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M9.5 1.8 H 14.5 V 4 H 9.5 Z" fill="#c9a227"/></symbol>
+    <symbol id="ic-hundred" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3" fill="#7a2f14" stroke="#c9a227" stroke-width="1.5"/><path d="M5 9.5 L 7 8.3 V 15.7" stroke="#ffe9ad" stroke-width="1.8" fill="none"/><ellipse cx="11.6" cy="12" rx="2" ry="3.5" fill="none" stroke="#ffe9ad" stroke-width="1.8"/><ellipse cx="17.6" cy="12" rx="2" ry="3.5" fill="none" stroke="#ffe9ad" stroke-width="1.8"/></symbol>
+    <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M6 4.5 H 2.5 C 2.5 9 4.5 11 7.5 11.3 M 18 4.5 H 21.5 C 21.5 9 19.5 11 16.5 11.3" fill="none" stroke="#c9871a" stroke-width="1.9"/><path d="M6 2.5 H 18 V 8.5 C 18 12.5 15.5 14.8 12 14.8 C 8.5 14.8 6 12.5 6 8.5 Z" fill="url(#gGold)" stroke="#6b5312" stroke-width="1.1"/><path d="M10.8 14.5 H 13.2 V 18 H 16.5 V 21.5 H 7.5 V 18 H 10.8 Z" fill="#c9871a" stroke="#6b5312" stroke-width="1"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><path d="M6 3.5 L 20.5 12 L 6 20.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="ic-back" viewBox="0 0 24 24"><path d="M11 4 L 3.5 12 L 11 20 M 4 12 H 20.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-retry" viewBox="0 0 24 24"><path d="M19.5 13 A 7.8 7.8 0 1 1 16.8 6.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13.8 7.8 L 20.5 8.8 L 19.5 2 Z" fill="currentColor"/></symbol>
+    <symbol id="ic-help" viewBox="0 0 24 24"><path d="M7.5 8 C 7.5 2.5 16.8 2.8 16.8 8 C 16.8 11.5 12.2 11.2 12.2 15" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="12.2" cy="20.2" r="2" fill="currentColor"/></symbol>
+    <symbol id="ic-gear" viewBox="0 0 24 24"><path d="M12 1.5 V 22.5 M 1.5 12 H 22.5 M 4.6 4.6 L 19.4 19.4 M 19.4 4.6 L 4.6 19.4" stroke="currentColor" stroke-width="3.6"/><circle cx="12" cy="12" r="7.3" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="#0a3634"/></symbol>
+    <symbol id="ic-medal" viewBox="0 0 24 24"><path d="M6 1.5 L 11 11 M 18 1.5 L 13 11" stroke="#a03028" stroke-width="4.2"/><circle cx="12" cy="15.5" r="6.6" fill="url(#gGold)" stroke="#6b5312" stroke-width="1.2"/><path d="M12 11.8 L 13.2 14.4 L 16 14.7 L 13.9 16.6 L 14.5 19.4 L 12 18 L 9.5 19.4 L 10.1 16.6 L 8 14.7 L 10.8 14.4 Z" fill="#8a5f10"/></symbol>
+    <symbol id="ic-wand" viewBox="0 0 24 24"><path d="M3.5 20.5 L 14 10" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M17 2 L 18.3 5.7 L 22 7 L 18.3 8.3 L 17 12 L 15.7 8.3 L 12 7 L 15.7 5.7 Z M 7 3 L 7.8 5.2 L 10 6 L 7.8 6.8 L 7 9 L 6.2 6.8 L 4 6 L 6.2 5.2 Z M 19 15 L 19.7 17.3 L 22 18 L 19.7 18.7 L 19 21 L 18.3 18.7 L 16 18 L 18.3 17.3 Z" fill="#ffd75e"/></symbol>
+    <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M2.5 9 H 6.5 L 12 4 V 20 L 6.5 15 H 2.5 Z" fill="currentColor"/><path d="M15.2 8.5 Q 17.5 12 15.2 15.5 M 18 5.5 Q 22.5 12 18 18.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+    <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18 V 5 L 20 2.5 V 15.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="6" cy="18.5" rx="3.6" ry="2.9" fill="currentColor"/><ellipse cx="17" cy="16" rx="3.6" ry="2.9" fill="currentColor"/></symbol>
+    <symbol id="ic-vibe" viewBox="0 0 24 24"><rect x="7.5" y="3" width="9" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 8 V 16 M 20 8 V 16 M 1.2 10 V 14 M 22.8 10 V 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="ic-calm" viewBox="0 0 24 24"><path d="M1.5 12 Q 12 0.5 22.5 12 Q 12 23.5 1.5 12 Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/></symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="5" fill="currentColor"/><path d="M2.5 22 C 2.5 11.5 21.5 11.5 21.5 22 Z" fill="currentColor"/></symbol>
+    <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3.5 6 H 20.5 M 9 5.5 V 2.8 H 15 V 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5.5 8.5 H 18.5 L 17.3 22 H 6.7 Z" fill="currentColor"/></symbol>
+    <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 15 V 3 M 7 7.5 L 12 2.5 L 17 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 11.5 H 4 V 21.5 H 20 V 11.5 H 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M7 11 V 7.5 A 5 5 0 0 1 17 7.5 V 11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10.5" width="16" height="11.5" rx="2.5" fill="currentColor"/></symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24"><path d="M7 6 L 1.8 12 L 7 18 M 17 6 L 22.2 12 L 17 18 M 14 3.5 L 10 20.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.5 13 L 9.5 19 L 20.5 5.5" fill="none" stroke="#9fdc70" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-boom" viewBox="0 0 24 24"><path d="M12 0.5 L 14.6 6.3 L 20.5 3.5 L 18.4 9.6 L 23.8 12.5 L 18 14.8 L 20 21 L 14 18.4 L 11 23.5 L 9 18 L 3 20 L 5.6 14.3 L 0.3 11.5 L 6 9.3 L 4 3.3 L 9.6 6.2 Z" fill="#ff6a3a" stroke="#4a1505" stroke-width="1"/><path d="M12 6.5 L 13.6 10 L 17 12 L 13.6 13.6 L 12 17 L 10.4 13.6 L 7 12 L 10.4 10 Z" fill="#ffd75e"/></symbol>
+    <symbol id="ic-hand" viewBox="0 0 24 24"><path d="M9 22.5 C 7 19.5 4 17 3 14.5 C 2.6 13 4.4 12.2 5.6 13.4 L 7.8 15.6 V 3.6 C 7.8 1.4 11 1.4 11 3.6 V 10 C 11.4 8.7 13.7 8.8 13.9 10.4 C 14.6 9.3 16.6 9.6 16.8 11.2 C 17.8 10.4 19.6 11 19.6 12.8 C 19.6 17 19 19 17.6 22.5 Z" fill="#fff4d8" stroke="#2a2210" stroke-width="1.4" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
-<div id="app">
-
-  <!-- ============ MAIN MENU ============ -->
-  <section class="screen active" id="screen-menu">
-    <div class="panel">
-      <div class="hero">
-        <svg viewBox="0 0 200 150" class="hero-ghost" aria-hidden="true">
-          <path d="M100 15 C 55 15 40 55 40 90 L 40 128
-                   Q 47 118 55 128 Q 63 138 71 128 Q 79 118 87 128
-                   Q 95 138 103 128 Q 111 118 119 128 Q 127 138 135 128
-                   Q 143 118 160 128 L 160 90 C 160 55 145 15 100 15 Z"
-                fill="url(#gGhost)"/>
-          <ellipse cx="78" cy="70" rx="14" ry="18" fill="#16161d"/>
-          <ellipse cx="124" cy="70" rx="14" ry="18" fill="#16161d"/>
-          <ellipse cx="74" cy="63" rx="4" ry="5" fill="#4a4a5a"/>
-          <ellipse cx="120" cy="63" rx="4" ry="5" fill="#4a4a5a"/>
-        </svg>
-      </div>
-      <h1 class="title">TAP THE GHOST</h1>
-      <p class="menu-info">Player: <b id="menu-player">unnamed</b></p>
-      <p class="menu-info" id="menu-best"></p>
-      <nav class="menu">
-        <button class="menu-btn" data-nav="game"><span class="ico">😃</span> START A NEW GAME</button>
-        <button class="menu-btn" data-nav="howto"><span class="ico">❓</span> HOW TO PLAY</button>
-        <button class="menu-btn" data-nav="scores"><span class="ico">🏆</span> HIGHSCORES</button>
-        <button class="menu-btn" data-nav="stats"><span class="ico">📊</span> STATS</button>
-        <button class="menu-btn" data-nav="settings"><span class="ico">⚙️</span> SETTINGS</button>
-      </nav>
-      <p class="menu-foot"><button class="linklike" data-nav="about">ABOUT &amp; CREDITS</button></p>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT / CREDITS ============ -->
-  <section class="screen" id="screen-about">
-    <div class="panel">
-      <h2 class="subtitle">👻 ABOUT</h2>
-      <div class="text-box">
-        <p><strong>Tap the Ghost</strong> is a remake of <strong>Zap the Ghost</strong>, an Android game I published in 2012 — built with AndEngine and delisted in 2016. A haunted manor, one night that never ends, and a simple rule: tap the bad guys, spare the good ones.</p>
-        <p>Everything here is hand-rolled: vanilla JavaScript, an inline SVG scene and characters, and every sound effect synthesized live with the Web Audio API. No frameworks, no asset files, no build step.</p>
-        <p>Design &amp; concept: <strong>Flavius Ivasca</strong><br>
-        Remade &amp; improved in 2026 with AI-assisted coding (Claude Code)</p>
-      </div>
-      <a class="menu-btn" href="https://github.com/ivascaflavius" target="_blank" rel="noopener"><span class="ico">💻</span> GITHUB.COM/IVASCAFLAVIUS</a>
-      <button class="menu-btn back" data-nav="menu"><span class="ico">⬅️</span> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ HOW TO PLAY ============ -->
-  <section class="screen" id="screen-howto">
-    <div class="panel">
-      <h2 class="subtitle">👻 HOW TO PLAY</h2>
-      <div class="text-box">
-        <p>The night never ends — survive as long as you can and score as many points as possible! Creatures appear in the manor's windows one at a time, and the longer you last, the faster they get.</p>
-        <p><strong>Tap the BAD guys</strong> for <strong>+3 points</strong>. If one escapes untapped you <strong>lose 1 point</strong> — and if <strong>3 escape in a row</strong>, the ghosts overwhelm you and you <strong>lose a life 💔</strong>! Watch for the 👻 warnings next to your hearts:</p>
-        <p class="char-row">
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-ghost"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-vampire"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-werewolf"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-pumpkin"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-zombie"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-witch"/></svg>
-        </p>
-        <p><strong>Never tap the GOOD guys</strong> — that costs a <strong>life 💔</strong>. Let them leave safely for <strong>+1 point</strong>:</p>
-        <p class="char-row">
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-dog"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-cat"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-rabbit"/></svg>
-          <svg class="chip" viewBox="0 0 80 80"><use href="#ch-panda"/></svg>
-        </p>
-        <p>Chain bad-guy taps to build a <strong>COMBO</strong> — ×2 points at a 5 streak, ×3 at 10. Missing a bad guy or tapping a good guy breaks it!</p>
-        <p>Watch for <strong>rare visitors</strong>:</p>
-        <p class="special-row"><svg class="chip" viewBox="0 0 80 80"><use href="#ch-golden"/></svg> <span><strong>Golden ghost</strong> — +10 points, but gone in a blink!</span></p>
-        <p class="special-row"><svg class="chip" viewBox="0 0 80 80"><use href="#ch-fairy"/></svg> <span><strong>Heart fairy</strong> — tap her to win back a lost life. She visits at most 3 times a night!</span></p>
-        <p class="special-row"><svg class="chip" viewBox="0 0 80 80"><use href="#ch-bomb"/></svg> <span><strong>Bomb</strong> — do NOT tap, or it costs you a life!</span></p>
-        <p>You have <strong>3 lives ❤️</strong>. The game ends when you run out. Good luck!</p>
-      </div>
-      <button class="menu-btn back" data-nav="menu"><span class="ico">⬅️</span> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ HIGHSCORES ============ -->
-  <section class="screen" id="screen-scores">
-    <div class="panel">
-      <h2 class="subtitle">🏆 HIGHSCORES</h2>
-      <div class="text-box">
-        <ol id="hs-list" class="hs-list"></ol>
-        <p id="hs-empty" class="hs-empty">No scores yet — go tap some ghosts!</p>
-      </div>
-      <button class="menu-btn danger small" id="btn-clear-scores"><span class="ico">🗑️</span> CLEAR SCORES</button>
-      <button class="menu-btn back" data-nav="menu"><span class="ico">⬅️</span> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ STATS ============ -->
-  <section class="screen" id="screen-stats">
-    <div class="panel">
-      <h2 class="subtitle">📊 STATS</h2>
-      <div class="text-box">
-        <ul class="stat-list">
-          <li><span>Best score</span><b id="st-best">0</b></li>
-          <li><span>Longest night</span><b id="st-time">0:00</b></li>
-          <li><span>Best combo</span><b id="st-combo">0</b></li>
-          <li><span>Baddies tapped</span><b id="st-taps">0</b></li>
-          <li><span>Accuracy</span><b id="st-acc">—</b></li>
-          <li><span>Games played</span><b id="st-games">0</b></li>
-        </ul>
-      </div>
-      <div class="badge-grid" id="badge-grid"></div>
-      <button class="menu-btn back" data-nav="menu"><span class="ico">⬅️</span> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ SETTINGS ============ -->
-  <section class="screen" id="screen-settings">
-    <div class="panel">
-      <h2 class="subtitle">👻 SETTINGS</h2>
-      <div class="menu-btn setting no-press">
-        <span><span class="ico">🙍</span> PLAYER</span>
-        <input id="inp-name" class="name-input" maxlength="16" placeholder="unnamed" autocomplete="off">
-      </div>
-      <button class="menu-btn setting" id="btn-sound">
-        <span><span class="ico">🔊</span> SOUND</span><span class="value" id="val-sound">ON</span>
-      </button>
-      <button class="menu-btn setting" id="btn-haptics">
-        <span><span class="ico">📳</span> HAPTICS</span><span class="value" id="val-haptics">ON</span>
-      </button>
-      <button class="menu-btn back" data-nav="menu"><span class="ico">⬅️</span> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ GAME ============ -->
-  <section class="screen" id="screen-game">
-    <svg id="scene" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid meet">
+<!-- ============ THE MANOR (one scene behind every screen) ============ -->
+<div id="stage">
+    <svg id="scene" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Haunted manor">
       <defs>
         <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#04050d"/>
-          <stop offset="60%" stop-color="#0a1022"/>
-          <stop offset="100%" stop-color="#13203a"/>
+          <stop offset="0%" class="sky0"/>
+          <stop offset="55%" class="sky1"/>
+          <stop offset="100%" class="sky2"/>
         </linearGradient>
         <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#fdf6d8" stop-opacity="0.55"/>
@@ -424,28 +335,23 @@
           <line x1="0" y1="15" x2="40" y2="15" stroke="#000" stroke-opacity="0.3" stroke-width="2"/>
           <line x1="20" y1="8" x2="20" y2="15" stroke="#000" stroke-opacity="0.2" stroke-width="2"/>
         </pattern>
-        <clipPath id="sceneClip">
-          <rect x="0" y="0" width="800" height="1000"/>
-        </clipPath>
       </defs>
 
-      <!-- everything is clipped to the play area so nothing spills into the letterbox -->
-      <g clip-path="url(#sceneClip)">
 
       <!-- sky -->
-      <rect x="0" y="0" width="800" height="1000" fill="url(#skyGrad)"/>
+      <rect x="-1100" y="-700" width="3040" height="1600" fill="url(#skyGrad)"/>
       <g id="skyStars"></g>
 
-      <!-- moon -->
+      <!-- moon (centred on 0,0 — JS sails it across the sky) -->
       <g id="moon">
-        <circle cx="130" cy="115" r="115" fill="url(#moonGlow)"/>
-        <circle cx="130" cy="115" r="52" fill="url(#moonBody)"/>
-        <circle cx="112" cy="100" r="9" fill="#d4c896" opacity="0.7"/>
-        <circle cx="146" cy="128" r="6" fill="#d4c896" opacity="0.6"/>
-        <circle cx="132" cy="88" r="4" fill="#d4c896" opacity="0.5"/>
-        <circle cx="150" cy="102" r="5" fill="#d4c896" opacity="0.45"/>
+        <circle r="115" fill="url(#moonGlow)"/>
+        <circle r="52" fill="url(#moonBody)"/>
+        <circle cx="-18" cy="-15" r="9" fill="#d4c896" opacity="0.7"/>
+        <circle cx="16" cy="13" r="6" fill="#d4c896" opacity="0.6"/>
+        <circle cx="2" cy="-27" r="4" fill="#d4c896" opacity="0.5"/>
+        <circle cx="20" cy="-13" r="5" fill="#d4c896" opacity="0.45"/>
+        <circle id="moonTint" r="53" fill="#c01c10" opacity="0"/>
       </g>
-      <circle id="moonTint" cx="130" cy="115" r="53" fill="#a03028" opacity="0"/>
 
       <!-- drifting clouds -->
       <g id="clouds" fill="#0d1524">
@@ -469,14 +375,15 @@
       <g id="skyFx"></g>
 
       <!-- distant hills -->
-      <path d="M0 880 Q 100 840 200 868 Q 320 892 420 862 Q 540 838 650 870 Q 730 888 800 866 L 800 1000 L 0 1000 Z" fill="#0a140e"/>
+      <path d="M-1100 840 Q -900 770 -640 820 Q -380 870 -160 806 Q 60 760 240 830 Q 420 880 640 816 Q 860 760 1100 822 Q 1380 880 1600 800 Q 1780 760 1940 830 L 1940 1000 L -1100 1000 Z" fill="#0a1220" opacity="0.8"/>
+      <path d="M-1100 880 Q -900 836 -700 868 Q -400 896 -200 858 Q -100 846 0 880 Q 100 840 200 868 Q 320 892 420 862 Q 540 838 650 870 Q 730 888 800 866 Q 960 838 1140 872 Q 1400 896 1600 856 Q 1800 840 1940 876 L 1940 1000 L -1100 1000 Z" fill="#0a140e"/>
 
       <!-- tall dark background shrubs (JS) -->
       <g id="shrubsBack"></g>
 
       <!-- spooky trees -->
       <g id="trees" fill="#05080a" stroke="#05080a">
-        <g class="tree">
+        <g class="tree" id="treeA">
           <path d="M85 880 L 92 720 L 60 640 L 70 636 L 96 700 L 100 590 L 78 520 L 88 516 L 104 580 L 112 500 L 122 502 L 112 596 L 142 540 L 150 546 L 116 616 L 112 700 L 148 650 L 156 658 L 112 730 L 108 880 Z" stroke-width="3" stroke-linejoin="round"/>
           <g fill="#070d10" stroke="none">
             <ellipse cx="78" cy="545" rx="48" ry="34"/>
@@ -486,7 +393,7 @@
             <ellipse cx="60" cy="640" rx="30" ry="22"/>
           </g>
         </g>
-        <g class="tree">
+        <g class="tree" id="treeB">
           <path d="M705 880 L 710 740 L 680 670 L 690 666 L 714 726 L 716 620 L 700 560 L 710 556 L 722 616 L 732 545 L 742 548 L 730 630 L 758 580 L 766 586 L 734 646 L 730 730 L 762 690 L 770 698 L 730 752 L 726 880 Z" stroke-width="3" stroke-linejoin="round"/>
           <g fill="#070d10" stroke="none">
             <ellipse cx="700" cy="608" rx="42" ry="30"/>
@@ -496,6 +403,16 @@
             <ellipse cx="682" cy="686" rx="28" ry="20"/>
           </g>
         </g>
+      </g>
+
+      <!-- more of the grounds, for wide screens -->
+      <g id="grounds" fill="#05080a">
+        <use href="#treeB" transform="translate(-880 0)"/>
+        <use href="#treeA" transform="translate(-478 192) scale(0.78)"/>
+        <use href="#treeA" transform="translate(-900 -60) scale(1.07)"/>
+        <use href="#treeA" transform="translate(880 0)"/>
+        <use href="#treeB" transform="translate(580 192) scale(0.78)"/>
+        <use href="#treeB" transform="translate(880 -60) scale(1.07)"/>
       </g>
 
       <!-- haunted manor -->
@@ -556,6 +473,20 @@
         </g>
       </g>
 
+      <!-- unlockable decorations -->
+      <g id="decor-webs" class="decor" fill="none" stroke="#aeb8cc" stroke-width="1.6" opacity="0.75">
+        <path d="M203 283 L 262 292 M 203 283 L 246 326 M 203 283 L 212 344 M 232 287 Q 228 303 224 305 Q 214 306 207 313 M 250 290 Q 240 316 238 318 Q 220 318 210 332"/>
+        <path d="M637 283 L 578 292 M 637 283 L 594 326 M 637 283 L 628 344 M 608 287 Q 612 303 616 305 Q 626 306 633 313 M 590 290 Q 600 316 602 318 Q 620 318 630 332"/>
+        <path d="M604 344 V 372" /><circle cx="604" cy="377" r="5" fill="#0a0a10" stroke="#aeb8cc"/>
+      </g>
+      <g id="decor-candles" class="decor">
+        <circle cx="420" cy="212" r="21" fill="#f4b942" opacity="0.55"/>
+        <g class="lantern"><path d="M408 218 q 4 -9 0 -14 q -5 6 0 14 M 420 214 q 5 -10 0 -16 q -5 7 0 16 M 432 218 q 4 -9 0 -14 q -5 6 0 14" fill="#fff2b0"/></g>
+        <path d="M405 218 h6 v13 h-6 Z M417 214 h6 v18 h-6 Z M429 218 h6 v13 h-6 Z" fill="#f4ecd0"/>
+        <path d="M420 190 V 234 M 398 212 H 442" stroke="#3a2b1e" stroke-width="4"/>
+      </g>
+      <g id="decor-lights" class="decor"></g>
+
       <!-- cat that sometimes walks along the eave -->
       <g id="roofCat">
         <g transform="translate(0 249)">
@@ -570,19 +501,43 @@
       <!-- cracks in the old walls (JS) -->
       <g id="cracks"></g>
 
+      <!-- the manor takes damage as you lose lives -->
+      <g id="dmg1" class="dmg" fill="none" stroke="#0a0c12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M212 290 L 232 330 L 216 372 L 238 408 L 224 446 M 232 330 L 246 344"/>
+        <path d="M628 520 L 606 556 L 624 596 L 604 640 M 606 556 L 594 548"/>
+        <path d="M406 200 L 418 212 L 410 226 M 418 212 L 432 204 M 418 212 L 428 228" stroke="#8a94a8" stroke-width="2"/>
+      </g>
+      <g id="dmg2" class="dmg">
+        <path d="M282 246 L 296 214 L 318 222 L 330 200 L 352 216 L 346 246 L 326 240 L 310 258 Z" fill="#050308" stroke="#2c1512" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M296 250 L 340 208 M 306 214 L 334 244" stroke="#3a2416" stroke-width="5"/>
+        <path d="M350 440 L 368 480 L 346 520 L 372 560 M 368 480 L 384 470 M 488 300 L 470 350 L 492 392 L 474 416 M 626 700 L 604 740 L 622 782" fill="none" stroke="#0a0c12" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="640" y="268" width="66" height="10" rx="3" fill="#171019" transform="rotate(38 640 268)"/>
+      </g>
+
       <!-- ivy / vines creeping up the walls (JS) -->
       <g id="vines"></g>
+
+      <!-- night mood and blackout sit under the windows, so creatures stay readable -->
+      <rect id="nightTint" x="-1100" y="-700" width="3040" height="1600" pointer-events="none"/>
+      <rect id="blackout" x="-1100" y="-700" width="3040" height="1600" fill="#010208" pointer-events="none"/>
 
       <!-- windows injected by JS -->
       <g id="windows"></g>
 
       <!-- foreground ground -->
-      <rect x="0" y="872" width="800" height="128" fill="url(#groundGrad)"/>
-      <path d="M0 872 Q 120 862 240 872 Q 400 884 560 870 Q 690 860 800 872 L 800 886 L 0 886 Z" fill="#0e1a14"/>
+      <rect x="-1100" y="872" width="3040" height="800" fill="#060d09"/>
+      <rect x="-1100" y="872" width="3040" height="128" fill="url(#groundGrad)"/>
+      <path d="M-1100 876 Q -700 858 -300 874 Q -120 882 0 872 Q 120 862 240 872 Q 400 884 560 870 Q 690 860 800 872 Q 1000 884 1240 868 Q 1600 860 1940 878 L 1940 890 L -1100 890 Z" fill="#0e1a14"/>
+
+      <!-- old graves out on the grounds -->
+      <g id="graves"></g>
 
       <!-- stone path from the front door -->
       <g id="stonePath">
-        <polygon points="400,882 450,882 482,1000 368,1000" fill="#171e28"/>
+        <polygon points="400,882 450,882 580,1360 270,1360" fill="#171e28"/>
+        <ellipse cx="440" cy="1018" rx="26" ry="10" fill="#1c2531"/>
+        <ellipse cx="410" cy="1062" rx="30" ry="12" fill="#19212c"/>
+        <ellipse cx="436" cy="1112" rx="34" ry="13" fill="#161d27"/>
         <ellipse cx="424" cy="900" rx="16" ry="6" fill="#232d3a"/>
         <ellipse cx="418" cy="922" rx="18" ry="7" fill="#202a36"/>
         <ellipse cx="432" cy="948" rx="20" ry="8" fill="#232d3a"/>
@@ -592,74 +547,269 @@
       <!-- bushes & shrubs with glowing eyes (JS) -->
       <g id="bushes"></g>
 
+      <g id="decor-pumpkins" class="decor">
+        <use href="#ch-pumpkin" x="326" y="838" width="52" height="52"/>
+        <use href="#ch-pumpkin" x="470" y="826" width="64" height="64"/>
+        <use href="#ch-pumpkin" x="524" y="850" width="42" height="42"/>
+      </g>
+
       <!-- grass tufts (JS) -->
       <g id="grass"></g>
 
       <!-- bats flying around the house (JS) -->
       <g id="flyingBats"></g>
 
-      <!-- deep-night tint that grows as you survive -->
-      <rect id="nightTint" x="0" y="0" width="800" height="1000" fill="#33000a" opacity="0" pointer-events="none"/>
-
       <!-- lightning flash -->
-      <rect id="flashRect" x="0" y="0" width="800" height="1000" fill="#eaf2ff" pointer-events="none"/>
+      <rect id="flashRect" x="-1100" y="-700" width="3040" height="2400" fill="#eaf2ff" pointer-events="none"/>
 
       <!-- fx layer (score popups, particles) -->
       <g id="fx"></g>
 
-      </g><!-- /sceneClip -->
     </svg>
+  <div id="scrim"></div>
+</div>
 
-    <!-- HUD -->
-    <div id="hud">
-      <div id="hud-lives" aria-label="Lives"></div>
-      <div id="hud-combo"></div>
-      <div id="hud-right">
-        <div id="hud-score">Score: 0</div>
-        <button id="btn-pause" title="Pause game" aria-label="Pause game">❚❚</button>
+<div id="app">
+
+  <!-- ============ MAIN MENU ============ -->
+  <section class="screen active" id="screen-menu">
+    <header class="menu-top">
+      <h1 class="title">TAP THE GHOST</h1>
+      <p class="menu-info" id="menu-best"></p>
+    </header>
+    <div class="panel menu-panel">
+      <button class="menu-btn primary" data-nav="game"><svg class="ico"><use href="#ic-play"/></svg> PLAY</button>
+      <button class="menu-btn daily" data-nav="daily">
+        <svg class="ico"><use href="#ic-moon"/></svg>
+        <span class="btn-stack">DAILY NIGHT <small id="menu-daily"></small></span>
+      </button>
+      <nav class="tiles" aria-label="More">
+        <button class="tile" data-nav="howto"><svg class="ico"><use href="#ic-help"/></svg>HOW TO</button>
+        <button class="tile" data-nav="scores"><svg class="ico"><use href="#ic-trophy"/></svg>SCORES</button>
+        <button class="tile" data-nav="stats"><svg class="ico"><use href="#ic-medal"/></svg>BADGES</button>
+        <button class="tile" data-nav="decorate"><svg class="ico"><use href="#ic-wand"/></svg>DECORATE</button>
+        <button class="tile" data-nav="settings"><svg class="ico"><use href="#ic-gear"/></svg>SETTINGS</button>
+      </nav>
+      <p class="menu-foot"><button class="linklike" data-nav="about">ABOUT &amp; CREDITS</button></p>
+    </div>
+  </section>
+
+  <!-- ============ DAILY NIGHT ============ -->
+  <section class="screen sub" id="screen-daily">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico"><use href="#ic-moon"/></svg> DAILY NIGHT</h2>
+      <div class="text-box center">
+        <p><strong id="daily-label"></strong></p>
+        <p>Everyone gets the same creatures, in the same order, today only. Play as often as you like — your best run counts.</p>
+        <p class="go-score" id="daily-best"></p>
+        <p id="daily-streak"></p>
+        <ul class="stat-list" id="daily-history"></ul>
       </div>
-      <div id="speedbar" title="Night speed"><div id="speedcover"></div></div>
+      <button class="menu-btn primary" id="btn-daily-play"><svg class="ico"><use href="#ic-play"/></svg> PLAY TONIGHT</button>
+      <button class="menu-btn" id="btn-daily-share"><svg class="ico"><use href="#ic-share"/></svg> SHARE MY BEST</button>
+      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="screen sub" id="screen-about">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico"><use href="#ch-ghost"/></svg> ABOUT</h2>
+      <div class="text-box">
+        <p><strong>Tap the Ghost</strong> is a remake of <strong>Zap the Ghost</strong>, an Android game I published in 2012 — built with AndEngine and delisted in 2016. A haunted manor, one night that never ends, and a simple rule: tap the bad guys, spare the good ones.</p>
+        <p>Everything here is hand-rolled: vanilla JavaScript, an inline SVG scene and characters, and every sound effect synthesized live with the Web Audio API. No frameworks, no asset files, no build step.</p>
+        <p>Design &amp; concept: <strong>Flavius Ivasca</strong><br>
+        Remade &amp; improved in 2026 with AI-assisted coding (Claude Code)</p>
+      </div>
+      <a class="menu-btn" href="https://github.com/ivascaflavius" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-code"/></svg> GITHUB.COM/IVASCAFLAVIUS</a>
+      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section class="screen sub" id="screen-howto">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico"><use href="#ic-help"/></svg> HOW TO PLAY</h2>
+      <button class="menu-btn primary" id="btn-tutorial"><svg class="ico"><use href="#ic-hand"/></svg> PLAY THE TUTORIAL</button>
+      <div class="text-box">
+        <p><strong>Tap the bad guys.</strong> Be quick for a <strong>PERFECT</strong> bonus. Let 3 escape in a row and you lose a life.</p>
+        <ul class="guide">
+          <li><svg class="chip"><use href="#ch-ghost"/></svg><span><strong>Ghost</strong> fades in and out</span></li>
+          <li><svg class="chip"><use href="#ch-vampire"/></svg><span><strong>Vampire</strong> flits to another window</span></li>
+          <li><svg class="chip"><use href="#ch-zombie"/></svg><span><strong>Zombie</strong> is slow but takes two taps</span></li>
+          <li><svg class="chip"><use href="#ch-witch"/></svg><span><strong>Witch</strong> poses as a cat — look for yellow eyes</span></li>
+          <li><svg class="chip"><use href="#ch-werewolf"/></svg><span><strong>Werewolf</strong> is quick, more so under a blood moon</span></li>
+          <li><svg class="chip"><use href="#ch-pumpkin"/></svg><span><strong>Pumpkin</strong> just grins at you</span></li>
+        </ul>
+        <p><strong>Spare the good guys</strong> for +1. Tapping one costs a life.</p>
+        <p class="char-row">
+          <svg class="chip"><use href="#ch-dog"/></svg>
+          <svg class="chip"><use href="#ch-cat"/></svg>
+          <svg class="chip"><use href="#ch-rabbit"/></svg>
+          <svg class="chip"><use href="#ch-panda"/></svg>
+        </p>
+        <p><strong>Combo:</strong> ×2 at 5 taps, ×3 at 10, ×4 at 20, ×5 at 35. An escape, a wrong tap or tapping an empty window breaks it.</p>
+        <ul class="guide">
+          <li><svg class="chip"><use href="#ch-golden"/></svg><span><strong>Golden ghost</strong> +10, gone in a blink</span></li>
+          <li><svg class="chip"><use href="#ch-fairy"/></svg><span><strong>Heart fairy</strong> gives a life back</span></li>
+          <li><svg class="chip"><use href="#ch-bomb"/></svg><span><strong>Bomb</strong> — hands off!</span></li>
+        </ul>
+        <p><strong>Night events</strong></p>
+        <ul class="guide">
+          <li><svg class="chip"><use href="#ic-bolt"/></svg><span><strong>Blackout</strong> — only eyes show. Slanted is bad, round is good.</span></li>
+          <li><svg class="chip"><use href="#ch-ghost"/></svg><span><strong>Ghost rush</strong> — bad guys only</span></li>
+          <li><svg class="chip"><use href="#ic-bloodmoon"/></svg><span><strong>Blood moon</strong> — double points</span></li>
+        </ul>
+        <p class="keys-help"><strong>Keyboard:</strong> 1 2 3 / Q W E / A S D / Z X C match the windows, top to bottom. Esc or P pauses.</p>
+      </div>
+      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ============ HIGHSCORES ============ -->
+  <section class="screen sub" id="screen-scores">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico"><use href="#ic-trophy"/></svg> HIGHSCORES</h2>
+      <div class="text-box">
+        <ol class="hs-list" id="hs-list"></ol>
+        <p id="hs-empty" class="hs-empty">No scores yet — go tap some ghosts!</p>
+      </div>
+      <button class="menu-btn danger small" id="btn-clear-scores"><svg class="ico"><use href="#ic-trash"/></svg> <span id="clear-label">CLEAR SCORES</span></button>
+      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ============ STATS & BADGES ============ -->
+  <section class="screen sub" id="screen-stats">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico"><use href="#ic-medal"/></svg> BADGES &amp; STATS</h2>
+      <div class="badge-grid" id="badge-grid"></div>
+      <div class="text-box">
+        <ul class="stat-list">
+          <li><span>Best score</span><b id="st-best">0</b></li>
+          <li><span>Longest night</span><b id="st-time">0:00</b></li>
+          <li><span>Best combo</span><b id="st-combo">0</b></li>
+          <li><span>Most perfects in a run</span><b id="st-perfect">0</b></li>
+          <li><span>Baddies tapped</span><b id="st-taps">0</b></li>
+          <li><span>Accuracy</span><b id="st-acc">—</b></li>
+          <li><span>Games played</span><b id="st-games">0</b></li>
+        </ul>
+      </div>
+      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ============ DECORATE ============ -->
+  <section class="screen sub" id="screen-decorate">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico"><use href="#ic-wand"/></svg> DECORATE</h2>
+      <div class="text-box">
+        <p><strong>Zap effect</strong></p>
+        <div class="choice-grid" id="zap-grid"></div>
+        <p class="gap-top"><strong>Manor decorations</strong></p>
+        <div class="choice-grid" id="decor-grid"></div>
+        <p class="hint">Earn badges to unlock more.</p>
+      </div>
+      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen sub" id="screen-settings">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico"><use href="#ic-gear"/></svg> SETTINGS</h2>
+      <label class="menu-btn setting no-press">
+        <span class="lab"><svg class="ico"><use href="#ic-user"/></svg> PLAYER</span>
+        <input id="inp-name" class="name-input" maxlength="16" placeholder="unnamed" autocomplete="off">
+      </label>
+      <label class="menu-btn setting no-press">
+        <span class="lab"><svg class="ico"><use href="#ic-music"/></svg> MUSIC</span>
+        <input type="range" min="0" max="10" step="1" data-vol="music" aria-label="Music volume">
+      </label>
+      <label class="menu-btn setting no-press">
+        <span class="lab"><svg class="ico"><use href="#ic-sound"/></svg> EFFECTS</span>
+        <input type="range" min="0" max="10" step="1" data-vol="sfx" aria-label="Effects volume">
+      </label>
+      <button class="menu-btn setting" id="btn-haptics">
+        <span class="lab"><svg class="ico"><use href="#ic-vibe"/></svg> HAPTICS</span><span class="value" id="val-haptics">ON</span>
+      </button>
+      <button class="menu-btn setting" id="btn-calm">
+        <span class="lab"><svg class="ico"><use href="#ic-calm"/></svg> LESS MOTION &amp; FLASH</span><span class="value" id="val-calm">OFF</span>
+      </button>
+      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section class="screen" id="screen-game">
+    <div id="hud">
+      <div class="hud-row">
+        <div id="hud-lives" role="img" aria-label="3 lives"></div>
+        <div id="hud-score">0</div>
+        <button id="btn-pause" title="Pause game" aria-label="Pause game"><svg class="ico"><use href="#ic-pause"/></svg></button>
+      </div>
+      <div id="combo">
+        <svg class="ico"><use href="#ic-flame"/></svg>
+        <div id="combo-track"><div id="combo-fill"></div></div>
+        <span id="combo-mult">×1</span>
+      </div>
+      <div id="event-chip"><svg class="ico"><use id="event-icon" href="#ic-bolt"/></svg><span id="event-name"></span><i id="event-bar"><b></b></i></div>
     </div>
     <div id="vignette"></div>
-
-    <!-- countdown intro -->
+    <div id="banner" aria-live="polite"><b id="banner-title"></b><span id="banner-sub"></span></div>
+    <div id="tut"><p id="tut-text" aria-live="polite"></p><button class="menu-btn small" id="btn-skip-tut">SKIP</button></div>
     <div id="countdown"><span id="cd-num">3</span></div>
 
-    <!-- pause menu -->
-    <div id="pause-overlay">
+    <div id="pause-overlay" role="dialog" aria-label="Paused">
       <div class="panel pause-panel">
-        <h2 class="subtitle">⏸️ PAUSED</h2>
-        <button class="menu-btn" id="btn-resume"><span class="ico">▶️</span> RESUME</button>
-        <button class="menu-btn back" id="btn-quit-menu"><span class="ico">⬅️</span> QUIT TO MENU</button>
+        <h2 class="subtitle">PAUSED</h2>
+        <button class="menu-btn primary" id="btn-resume"><svg class="ico"><use href="#ic-play"/></svg> RESUME</button>
+        <label class="menu-btn setting no-press small">
+          <span class="lab"><svg class="ico"><use href="#ic-music"/></svg> MUSIC</span>
+          <input type="range" min="0" max="10" step="1" data-vol="music" aria-label="Music volume">
+        </label>
+        <label class="menu-btn setting no-press small">
+          <span class="lab"><svg class="ico"><use href="#ic-sound"/></svg> EFFECTS</span>
+          <input type="range" min="0" max="10" step="1" data-vol="sfx" aria-label="Effects volume">
+        </label>
+        <button class="menu-btn back" id="btn-quit-menu"><svg class="ico"><use href="#ic-back"/></svg> QUIT TO MENU</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ GAME OVER ============ -->
-  <section class="screen" id="screen-gameover">
+  <!-- ============ RESULTS ============ -->
+  <section class="screen sub" id="screen-gameover">
     <div class="panel">
-      <h2 class="subtitle" id="go-title">💀 OUT OF LIVES!</h2>
+      <h2 class="subtitle" id="go-title">THE NIGHT WINS</h2>
       <div class="text-box center">
-        <p class="go-score">SCORE: <span id="go-score">0</span></p>
-        <p class="go-line" id="go-run"></p>
-        <p class="go-best" id="go-best">Best: 0</p>
-        <p class="go-new" id="go-new">🎉 NEW HIGHSCORE! 🎉</p>
+        <div class="go-cause"><svg class="chip big"><use id="go-cause-img" href="#ch-ghost"/></svg><p id="go-cause"></p></div>
+        <p class="go-score" id="go-score">0</p>
+        <p class="go-new" id="go-new">NEW BEST!</p>
+        <div id="go-gap">
+          <div class="bar"><b id="go-gap-bar"></b></div>
+          <p class="go-line" id="go-gap-text"></p>
+        </div>
+        <div class="go-stats" id="go-run"></div>
         <div id="go-namerow">
           <p>Enter your name for the leaderboard:</p>
           <div class="name-line">
-            <input id="go-name" class="name-input" maxlength="16" placeholder="unnamed" autocomplete="off">
+            <input id="go-name" class="name-input" maxlength="16" placeholder="unnamed" autocomplete="off" aria-label="Your name">
             <button id="btn-savename" class="menu-btn small">SAVE</button>
           </div>
         </div>
       </div>
-      <button class="menu-btn" id="btn-again"><span class="ico">🔄</span> PLAY AGAIN</button>
-      <button class="menu-btn back" data-nav="menu"><span class="ico">⬅️</span> BACK TO MENU</button>
+      <div class="text-box badge-line" id="go-badge"></div>
+      <button class="menu-btn primary" id="btn-again"><svg class="ico"><use href="#ic-retry"/></svg> PLAY AGAIN</button>
+      <div class="btn-pair">
+        <button class="menu-btn" id="btn-share"><svg class="ico"><use href="#ic-share"/></svg> SHARE</button>
+        <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> MENU</button>
+      </div>
     </div>
   </section>
 
 </div>
 
-<div id="toasts"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
 
 <script src="game.js"></script>
 </body>
