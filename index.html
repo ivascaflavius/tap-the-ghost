@@ -2,21 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tap the Ghost</title>
+<meta name="description" content="A spooky arcade game in a haunted manor: tap the bad guys, spare the good ones.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tap the Ghost">
+<meta property="og:description" content="A spooky arcade game in a haunted manor: tap the bad guys, spare the good ones.">
+<meta property="og:url" content="https://ivascaflavius.github.io/tap-the-ghost/">
+<meta property="og:image" content="https://ivascaflavius.github.io/tap-the-ghost/art/cover.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A haunted manor under a full moon, with a creature in every window">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04050d">
-<meta name="description" content="A spooky tap-the-bad-guys arcade game set in a haunted manor.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tap the Ghost">
-<title>Tap the Ghost</title>
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<script src="js/errors.js"></script>
 </head>
 <body>
-
 <!-- ============ CHARACTER SPRITE SHEET (referenced document-wide) ============ -->
 <svg id="spritesheet" width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -268,6 +277,8 @@
     <symbol id="ic-share" viewBox="0 0 24 24"><path d="M12 15 V 3 M 7 7.5 L 12 2.5 L 17 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 11.5 H 4 V 21.5 H 20 V 11.5 H 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="ic-lock" viewBox="0 0 24 24"><path d="M7 11 V 7.5 A 5 5 0 0 1 17 7.5 V 11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10.5" width="16" height="11.5" rx="2.5" fill="currentColor"/></symbol>
     <symbol id="ic-code" viewBox="0 0 24 24"><path d="M7 6 L 1.8 12 L 7 18 M 17 6 L 22.2 12 L 17 18 M 14 3.5 L 10 20.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2.5 12 H 21.5 M 12 2.5 C 6 8 6 16 12 21.5 M 12 2.5 C 18 8 18 16 12 21.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M12 2.5 V 14 M 7 9.5 L 12 14.5 L 17 9.5 M 3.5 15 V 21 H 20.5 V 15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="ic-check" viewBox="0 0 24 24"><path d="M3.5 13 L 9.5 19 L 20.5 5.5" fill="none" stroke="#9fdc70" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="ic-boom" viewBox="0 0 24 24"><path d="M12 0.5 L 14.6 6.3 L 20.5 3.5 L 18.4 9.6 L 23.8 12.5 L 18 14.8 L 20 21 L 14 18.4 L 11 23.5 L 9 18 L 3 20 L 5.6 14.3 L 0.3 11.5 L 6 9.3 L 4 3.3 L 9.6 6.2 Z" fill="#ff6a3a" stroke="#4a1505" stroke-width="1"/><path d="M12 6.5 L 13.6 10 L 17 12 L 13.6 13.6 L 12 17 L 10.4 13.6 L 7 12 L 10.4 10 Z" fill="#ffd75e"/></symbol>
     <symbol id="ic-hand" viewBox="0 0 24 24"><path d="M9 22.5 C 7 19.5 4 17 3 14.5 C 2.6 13 4.4 12.2 5.6 13.4 L 7.8 15.6 V 3.6 C 7.8 1.4 11 1.4 11 3.6 V 10 C 11.4 8.7 13.7 8.8 13.9 10.4 C 14.6 9.3 16.6 9.6 16.8 11.2 C 17.8 10.4 19.6 11 19.6 12.8 C 19.6 17 19 19 17.6 22.5 Z" fill="#fff4d8" stroke="#2a2210" stroke-width="1.4" stroke-linejoin="round"/></symbol>
@@ -276,7 +287,7 @@
 
 <!-- ============ THE MANOR (one scene behind every screen) ============ -->
 <div id="stage">
-    <svg id="scene" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Haunted manor">
+    <svg id="scene" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" data-label="manor">
       <defs>
         <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" class="sky0"/>
@@ -571,246 +582,293 @@
 
 <div id="app">
 
-  <!-- ============ MAIN MENU ============ -->
-  <section class="screen active" id="screen-menu">
+  <section class="screen active" id="screen-menu" tabindex="-1">
     <header class="menu-top">
-      <h1 class="title">TAP THE GHOST</h1>
+      <h1 class="title">Tap the Ghost</h1>
       <p class="menu-info" id="menu-best"></p>
+      <button type="button" class="menu-btn small" id="btn-update" hidden><svg class="ico" aria-hidden="true"><use href="#ic-star"/></svg> <span data-t="update"></span></button>
     </header>
     <div class="panel menu-panel">
-      <button class="menu-btn primary" data-nav="game"><svg class="ico"><use href="#ic-play"/></svg> PLAY</button>
-      <button class="menu-btn daily" data-nav="daily">
-        <svg class="ico"><use href="#ic-moon"/></svg>
-        <span class="btn-stack">DAILY NIGHT <small id="menu-daily"></small></span>
+      <button type="button" class="menu-btn primary" data-nav="game"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg> <span data-t="play"></span></button>
+      <div class="segments difficulty" role="group" data-label="difficulty"></div>
+      <p class="segment-hint" id="difficulty-hint" aria-live="polite"></p>
+      <button type="button" class="menu-btn daily" data-nav="daily">
+        <svg class="ico" aria-hidden="true"><use href="#ic-moon"/></svg>
+        <span class="btn-stack"><span data-t="daily"></span> <small id="menu-daily"></small></span>
       </button>
-      <nav class="tiles" aria-label="More">
-        <button class="tile" data-nav="howto"><svg class="ico"><use href="#ic-help"/></svg>HOW TO</button>
-        <button class="tile" data-nav="scores"><svg class="ico"><use href="#ic-trophy"/></svg>SCORES</button>
-        <button class="tile" data-nav="stats"><svg class="ico"><use href="#ic-medal"/></svg>BADGES</button>
-        <button class="tile" data-nav="decorate"><svg class="ico"><use href="#ic-wand"/></svg>DECORATE</button>
-        <button class="tile" data-nav="settings"><svg class="ico"><use href="#ic-gear"/></svg>SETTINGS</button>
+      <nav class="tiles" data-label="more">
+        <button type="button" class="tile" data-nav="howto"><svg class="ico" aria-hidden="true"><use href="#ic-help"/></svg><span data-t="howto"></span></button>
+        <button type="button" class="tile" data-nav="scores"><svg class="ico" aria-hidden="true"><use href="#ic-trophy"/></svg><span data-t="scores"></span></button>
+        <button type="button" class="tile" data-nav="stats"><svg class="ico" aria-hidden="true"><use href="#ic-medal"/></svg><span data-t="badges"></span></button>
+        <button type="button" class="tile" data-nav="decorate"><svg class="ico" aria-hidden="true"><use href="#ic-wand"/></svg><span data-t="decor"></span></button>
+        <button type="button" class="tile" data-nav="settings"><svg class="ico" aria-hidden="true"><use href="#ic-gear"/></svg><span data-t="settings"></span></button>
       </nav>
-      <p class="menu-foot"><button class="linklike" data-nav="about">ABOUT &amp; CREDITS</button></p>
+      <p class="menu-foot"><button type="button" class="linklike" data-nav="about" data-t="about"></button></p>
     </div>
   </section>
 
-  <!-- ============ DAILY NIGHT ============ -->
-  <section class="screen sub" id="screen-daily">
+  <section class="screen sub" id="screen-daily" tabindex="-1">
     <div class="panel">
-      <h2 class="subtitle"><svg class="ico"><use href="#ic-moon"/></svg> DAILY NIGHT</h2>
-      <div class="text-box center">
-        <p><strong id="daily-label"></strong></p>
-        <p>Everyone gets the same creatures, in the same order, today only. Play as often as you like — your best run counts.</p>
-        <p class="go-score" id="daily-best"></p>
-        <p id="daily-streak"></p>
-        <ul class="stat-list" id="daily-history"></ul>
+      <h2 class="subtitle"><svg class="ico" aria-hidden="true"><use href="#ic-moon"/></svg> <span data-t="daily"></span></h2>
+      <div class="scroll">
+        <div class="text-box center">
+          <p><strong id="daily-label"></strong></p>
+          <p data-t="dailyRules"></p>
+          <p class="go-score" id="daily-best"></p>
+          <p id="daily-streak"></p>
+          <ul class="stat-list" id="daily-history"></ul>
+        </div>
       </div>
-      <button class="menu-btn primary" id="btn-daily-play"><svg class="ico"><use href="#ic-play"/></svg> PLAY TONIGHT</button>
-      <button class="menu-btn" id="btn-daily-share"><svg class="ico"><use href="#ic-share"/></svg> SHARE MY BEST</button>
-      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="screen sub" id="screen-about">
-    <div class="panel">
-      <h2 class="subtitle"><svg class="ico"><use href="#ch-ghost"/></svg> ABOUT</h2>
-      <div class="text-box">
-        <p><strong>Tap the Ghost</strong> is a remake of <strong>Zap the Ghost</strong>, an Android game I published in 2012 — built with AndEngine and delisted in 2016. A haunted manor, one night that never ends, and a simple rule: tap the bad guys, spare the good ones.</p>
-        <p>Everything here is hand-rolled: vanilla JavaScript, an inline SVG scene and characters, and every sound effect synthesized live with the Web Audio API. No frameworks, no asset files, no build step.</p>
-        <p>Design &amp; concept: <strong>Flavius Ivasca</strong><br>
-        Remade &amp; improved in 2026 with AI-assisted coding (Claude Code)</p>
+      <div class="end">
+        <button type="button" class="menu-btn primary wide" id="btn-daily-play"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg> <span data-t="playTonight"></span></button>
+        <button type="button" class="menu-btn" id="btn-daily-share"><svg class="ico" aria-hidden="true"><use href="#ic-share"/></svg> <span data-t="shareBest"></span></button>
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="toMenu"></span></button>
       </div>
-      <a class="menu-btn" href="https://github.com/ivascaflavius" target="_blank" rel="noopener"><svg class="ico"><use href="#ic-code"/></svg> GITHUB.COM/IVASCAFLAVIUS</a>
-      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
     </div>
   </section>
 
-  <!-- ============ HOW TO PLAY ============ -->
-  <section class="screen sub" id="screen-howto">
+  <section class="screen sub" id="screen-about" tabindex="-1">
     <div class="panel">
-      <h2 class="subtitle"><svg class="ico"><use href="#ic-help"/></svg> HOW TO PLAY</h2>
-      <button class="menu-btn primary" id="btn-tutorial"><svg class="ico"><use href="#ic-hand"/></svg> PLAY THE TUTORIAL</button>
-      <div class="text-box">
-        <p><strong>Tap the bad guys.</strong> Be quick for a <strong>PERFECT</strong> bonus. Let 3 escape in a row and you lose a life.</p>
-        <ul class="guide">
-          <li><svg class="chip"><use href="#ch-ghost"/></svg><span><strong>Ghost</strong> fades in and out</span></li>
-          <li><svg class="chip"><use href="#ch-vampire"/></svg><span><strong>Vampire</strong> flits to another window</span></li>
-          <li><svg class="chip"><use href="#ch-zombie"/></svg><span><strong>Zombie</strong> is slow but takes two taps</span></li>
-          <li><svg class="chip"><use href="#ch-witch"/></svg><span><strong>Witch</strong> poses as a cat — look for yellow eyes</span></li>
-          <li><svg class="chip"><use href="#ch-werewolf"/></svg><span><strong>Werewolf</strong> is quick, more so under a blood moon</span></li>
-          <li><svg class="chip"><use href="#ch-pumpkin"/></svg><span><strong>Pumpkin</strong> just grins at you</span></li>
-        </ul>
-        <p><strong>Spare the good guys</strong> for +1. Tapping one costs a life.</p>
-        <p class="char-row">
-          <svg class="chip"><use href="#ch-dog"/></svg>
-          <svg class="chip"><use href="#ch-cat"/></svg>
-          <svg class="chip"><use href="#ch-rabbit"/></svg>
-          <svg class="chip"><use href="#ch-panda"/></svg>
-        </p>
-        <p><strong>Combo:</strong> ×2 at 5 taps, ×3 at 10, ×4 at 20, ×5 at 35. An escape, a wrong tap or tapping an empty window breaks it.</p>
-        <ul class="guide">
-          <li><svg class="chip"><use href="#ch-golden"/></svg><span><strong>Golden ghost</strong> +10, gone in a blink</span></li>
-          <li><svg class="chip"><use href="#ch-fairy"/></svg><span><strong>Heart fairy</strong> gives a life back</span></li>
-          <li><svg class="chip"><use href="#ch-bomb"/></svg><span><strong>Bomb</strong> — hands off!</span></li>
-        </ul>
-        <p><strong>Night events</strong></p>
-        <ul class="guide">
-          <li><svg class="chip"><use href="#ic-bolt"/></svg><span><strong>Blackout</strong> — only eyes show. Slanted is bad, round is good.</span></li>
-          <li><svg class="chip"><use href="#ch-ghost"/></svg><span><strong>Ghost rush</strong> — bad guys only</span></li>
-          <li><svg class="chip"><use href="#ic-bloodmoon"/></svg><span><strong>Blood moon</strong> — double points</span></li>
-        </ul>
-        <p class="keys-help"><strong>Keyboard:</strong> 1 2 3 / Q W E / A S D / Z X C match the windows, top to bottom. Esc or P pauses.</p>
+      <h2 class="subtitle"><svg class="ico" aria-hidden="true"><use href="#ch-ghost"/></svg> <span data-t="aboutTitle"></span></h2>
+      <div class="scroll">
+        <div class="text-box">
+          <p data-h="aboutIdea"></p>
+          <p data-h="aboutStory"></p>
+          <div class="links">
+            <a class="menu-btn small" href="https://github.com/ivascaflavius" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-user"/></svg> <span data-t="profile"></span></a>
+            <a class="menu-btn small" href="https://github.com/ivascaflavius/tap-the-ghost" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-code"/></svg> <span data-t="source"></span></a>
+          </div>
+          <p data-h="privacy"></p>
+          <p data-h="credits"></p>
+          <p data-h="license"></p>
+          <p class="hint" id="version"></p>
+        </div>
       </div>
-      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ HIGHSCORES ============ -->
-  <section class="screen sub" id="screen-scores">
-    <div class="panel">
-      <h2 class="subtitle"><svg class="ico"><use href="#ic-trophy"/></svg> HIGHSCORES</h2>
-      <div class="text-box">
-        <ol class="hs-list" id="hs-list"></ol>
-        <p id="hs-empty" class="hs-empty">No scores yet — go tap some ghosts!</p>
+      <div class="end">
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="toMenu"></span></button>
       </div>
-      <button class="menu-btn danger small" id="btn-clear-scores"><svg class="ico"><use href="#ic-trash"/></svg> <span id="clear-label">CLEAR SCORES</span></button>
-      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
     </div>
   </section>
 
-  <!-- ============ STATS & BADGES ============ -->
-  <section class="screen sub" id="screen-stats">
+  <section class="screen sub" id="screen-howto" tabindex="-1">
     <div class="panel">
-      <h2 class="subtitle"><svg class="ico"><use href="#ic-medal"/></svg> BADGES &amp; STATS</h2>
-      <div class="badge-grid" id="badge-grid"></div>
-      <div class="text-box">
-        <ul class="stat-list">
-          <li><span>Best score</span><b id="st-best">0</b></li>
-          <li><span>Longest night</span><b id="st-time">0:00</b></li>
-          <li><span>Best combo</span><b id="st-combo">0</b></li>
-          <li><span>Most perfects in a run</span><b id="st-perfect">0</b></li>
-          <li><span>Baddies tapped</span><b id="st-taps">0</b></li>
-          <li><span>Accuracy</span><b id="st-acc">—</b></li>
-          <li><span>Games played</span><b id="st-games">0</b></li>
-        </ul>
+      <h2 class="subtitle"><svg class="ico" aria-hidden="true"><use href="#ic-help"/></svg> <span data-t="howtoTitle"></span></h2>
+      <div class="scroll">
+        <div class="text-box">
+          <p data-h="help.bad"></p>
+          <ul class="guide">
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-ghost"/></svg><span data-h="help.ghost"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-vampire"/></svg><span data-h="help.vampire"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-zombie"/></svg><span data-h="help.zombie"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-witch"/></svg><span data-h="help.witch"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-werewolf"/></svg><span data-h="help.werewolf"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-pumpkin"/></svg><span data-h="help.pumpkin"></span></li>
+          </ul>
+          <p data-h="help.good"></p>
+          <p class="char-row">
+            <svg class="chip" aria-hidden="true"><use href="#ch-dog"/></svg>
+            <svg class="chip" aria-hidden="true"><use href="#ch-cat"/></svg>
+            <svg class="chip" aria-hidden="true"><use href="#ch-rabbit"/></svg>
+            <svg class="chip" aria-hidden="true"><use href="#ch-panda"/></svg>
+          </p>
+          <p data-h="help.combo"></p>
+          <ul class="guide">
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-golden"/></svg><span data-h="help.golden"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-fairy"/></svg><span data-h="help.fairy"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-bomb"/></svg><span data-h="help.bomb"></span></li>
+          </ul>
+          <p data-h="help.events"></p>
+          <ul class="guide">
+            <li><svg class="chip" aria-hidden="true"><use href="#ic-bolt"/></svg><span data-h="help.blackout"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ch-ghost"/></svg><span data-h="help.rush"></span></li>
+            <li><svg class="chip" aria-hidden="true"><use href="#ic-bloodmoon"/></svg><span data-h="help.blood"></span></li>
+          </ul>
+          <p class="keys-help" data-h="help.keys"></p>
+        </div>
       </div>
-      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
-    </div>
-  </section>
-
-  <!-- ============ DECORATE ============ -->
-  <section class="screen sub" id="screen-decorate">
-    <div class="panel">
-      <h2 class="subtitle"><svg class="ico"><use href="#ic-wand"/></svg> DECORATE</h2>
-      <div class="text-box">
-        <p><strong>Zap effect</strong></p>
-        <div class="choice-grid" id="zap-grid"></div>
-        <p class="gap-top"><strong>Manor decorations</strong></p>
-        <div class="choice-grid" id="decor-grid"></div>
-        <p class="hint">Earn badges to unlock more.</p>
+      <div class="end">
+        <button type="button" class="menu-btn primary" id="btn-tutorial"><svg class="ico" aria-hidden="true"><use href="#ic-hand"/></svg> <span data-t="tutorial"></span></button>
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="toMenu"></span></button>
       </div>
-      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
     </div>
   </section>
 
-  <!-- ============ SETTINGS ============ -->
-  <section class="screen sub" id="screen-settings">
+  <section class="screen sub" id="screen-scores" tabindex="-1">
     <div class="panel">
-      <h2 class="subtitle"><svg class="ico"><use href="#ic-gear"/></svg> SETTINGS</h2>
-      <label class="menu-btn setting no-press">
-        <span class="lab"><svg class="ico"><use href="#ic-user"/></svg> PLAYER</span>
-        <input id="inp-name" class="name-input" maxlength="16" placeholder="unnamed" autocomplete="off">
-      </label>
-      <label class="menu-btn setting no-press">
-        <span class="lab"><svg class="ico"><use href="#ic-music"/></svg> MUSIC</span>
-        <input type="range" min="0" max="10" step="1" data-vol="music" aria-label="Music volume">
-      </label>
-      <label class="menu-btn setting no-press">
-        <span class="lab"><svg class="ico"><use href="#ic-sound"/></svg> EFFECTS</span>
-        <input type="range" min="0" max="10" step="1" data-vol="sfx" aria-label="Effects volume">
-      </label>
-      <button class="menu-btn setting" id="btn-haptics">
-        <span class="lab"><svg class="ico"><use href="#ic-vibe"/></svg> HAPTICS</span><span class="value" id="val-haptics">ON</span>
-      </button>
-      <button class="menu-btn setting" id="btn-calm">
-        <span class="lab"><svg class="ico"><use href="#ic-calm"/></svg> LESS MOTION &amp; FLASH</span><span class="value" id="val-calm">OFF</span>
-      </button>
-      <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> BACK TO MENU</button>
+      <h2 class="subtitle"><svg class="ico" aria-hidden="true"><use href="#ic-trophy"/></svg> <span data-t="scores"></span></h2>
+      <div class="segments difficulty" role="group" data-label="difficulty"></div>
+      <div class="scroll">
+        <div class="text-box">
+          <ol class="hs-list" id="hs-list"></ol>
+          <p id="hs-empty" class="hs-empty" data-t="noScores"></p>
+        </div>
+      </div>
+      <div class="end">
+        <button type="button" class="menu-btn danger" id="btn-clear-scores"><svg class="ico" aria-hidden="true"><use href="#ic-trash"/></svg> <span id="clear-label"></span></button>
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="toMenu"></span></button>
+      </div>
     </div>
   </section>
 
-  <!-- ============ GAME ============ -->
-  <section class="screen" id="screen-game">
+  <section class="screen sub" id="screen-stats" tabindex="-1">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico" aria-hidden="true"><use href="#ic-medal"/></svg> <span data-t="statsTitle"></span></h2>
+      <div class="scroll">
+        <div class="badge-grid" id="badge-grid"></div>
+        <div class="text-box">
+          <ul class="stat-list" id="stat-list"></ul>
+        </div>
+      </div>
+      <div class="end">
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="toMenu"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen sub" id="screen-decorate" tabindex="-1">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico" aria-hidden="true"><use href="#ic-wand"/></svg> <span data-t="decor"></span></h2>
+      <div class="scroll">
+        <div class="text-box">
+          <p><strong data-t="zapEffect"></strong></p>
+          <div class="choice-grid" id="zap-grid"></div>
+          <p class="gap-top"><strong data-t="manorDecor"></strong></p>
+          <div class="choice-grid" id="decor-grid"></div>
+          <p class="hint" data-t="decorHint"></p>
+        </div>
+      </div>
+      <div class="end">
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="toMenu"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen sub" id="screen-settings" tabindex="-1">
+    <div class="panel">
+      <h2 class="subtitle"><svg class="ico" aria-hidden="true"><use href="#ic-gear"/></svg> <span data-t="settings"></span></h2>
+      <div class="scroll">
+        <label class="menu-btn setting no-press">
+          <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-user"/></svg> <span data-t="player"></span></span>
+          <input id="inp-name" class="name-input" maxlength="16" autocomplete="off">
+        </label>
+        <div class="menu-btn setting no-press">
+          <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-globe"/></svg> <span data-t="language"></span></span>
+          <div class="segments" id="languages" role="group" data-label="language"></div>
+        </div>
+        <label class="menu-btn setting no-press">
+          <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-music"/></svg> <span data-t="music"></span></span>
+          <input type="range" min="0" max="10" step="1" data-vol="music">
+        </label>
+        <label class="menu-btn setting no-press">
+          <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-sound"/></svg> <span data-t="effects"></span></span>
+          <input type="range" min="0" max="10" step="1" data-vol="sfx">
+        </label>
+        <button type="button" class="menu-btn setting" id="btn-haptics">
+          <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-vibe"/></svg> <span data-t="haptics"></span></span><span class="value" id="val-haptics"></span>
+        </button>
+        <button type="button" class="menu-btn setting" id="btn-calm">
+          <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-calm"/></svg> <span data-t="calm"></span></span><span class="value" id="val-calm"></span>
+        </button>
+        <button type="button" class="menu-btn" id="btn-install" hidden><svg class="ico" aria-hidden="true"><use href="#ic-home"/></svg> <span data-t="install"></span></button>
+      </div>
+      <div class="end">
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="toMenu"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-game" tabindex="-1">
     <div id="hud">
       <div class="hud-row">
-        <div id="hud-lives" role="img" aria-label="3 lives"></div>
+        <div id="hud-lives" role="img"></div>
         <div id="hud-score">0</div>
-        <button id="btn-pause" title="Pause game" aria-label="Pause game"><svg class="ico"><use href="#ic-pause"/></svg></button>
+        <button type="button" id="btn-pause" data-label="pause"><svg class="ico" aria-hidden="true"><use href="#ic-pause"/></svg></button>
       </div>
       <div id="combo">
-        <svg class="ico"><use href="#ic-flame"/></svg>
+        <svg class="ico" aria-hidden="true"><use href="#ic-flame"/></svg>
         <div id="combo-track"><div id="combo-fill"></div></div>
         <span id="combo-mult">×1</span>
       </div>
-      <div id="event-chip"><svg class="ico"><use id="event-icon" href="#ic-bolt"/></svg><span id="event-name"></span><i id="event-bar"><b></b></i></div>
+      <div id="event-chip"><svg class="ico" aria-hidden="true"><use id="event-icon" href="#ic-bolt"/></svg><span id="event-name"></span><i id="event-bar"><b></b></i></div>
     </div>
     <div id="vignette"></div>
     <div id="banner" aria-live="polite"><b id="banner-title"></b><span id="banner-sub"></span></div>
-    <div id="tut"><p id="tut-text" aria-live="polite"></p><button class="menu-btn small" id="btn-skip-tut">SKIP</button></div>
+    <div id="tut"><p id="tut-text" aria-live="polite"></p><button type="button" class="menu-btn small" id="btn-skip-tut" data-t="skip"></button></div>
     <div id="countdown"><span id="cd-num">3</span></div>
 
-    <div id="pause-overlay" role="dialog" aria-label="Paused">
+    <div class="overlay" id="pause-overlay" role="dialog" aria-modal="true" data-label="paused">
       <div class="panel pause-panel">
-        <h2 class="subtitle">PAUSED</h2>
-        <button class="menu-btn primary" id="btn-resume"><svg class="ico"><use href="#ic-play"/></svg> RESUME</button>
-        <label class="menu-btn setting no-press small">
-          <span class="lab"><svg class="ico"><use href="#ic-music"/></svg> MUSIC</span>
-          <input type="range" min="0" max="10" step="1" data-vol="music" aria-label="Music volume">
-        </label>
-        <label class="menu-btn setting no-press small">
-          <span class="lab"><svg class="ico"><use href="#ic-sound"/></svg> EFFECTS</span>
-          <input type="range" min="0" max="10" step="1" data-vol="sfx" aria-label="Effects volume">
-        </label>
-        <button class="menu-btn back" id="btn-quit-menu"><svg class="ico"><use href="#ic-back"/></svg> QUIT TO MENU</button>
+        <h2 class="subtitle" data-t="paused"></h2>
+        <div class="scroll">
+          <label class="menu-btn setting no-press small">
+            <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-music"/></svg> <span data-t="music"></span></span>
+            <input type="range" min="0" max="10" step="1" data-vol="music">
+          </label>
+          <label class="menu-btn setting no-press small">
+            <span class="lab"><svg class="ico" aria-hidden="true"><use href="#ic-sound"/></svg> <span data-t="effects"></span></span>
+            <input type="range" min="0" max="10" step="1" data-vol="sfx">
+          </label>
+        </div>
+        <div class="end">
+          <button type="button" class="menu-btn primary" id="btn-resume"><svg class="ico" aria-hidden="true"><use href="#ic-play"/></svg> <span data-t="resume"></span></button>
+          <button type="button" class="menu-btn back" id="btn-quit-menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="quit"></span></button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ RESULTS ============ -->
-  <section class="screen sub" id="screen-gameover">
+  <section class="screen sub" id="screen-gameover" tabindex="-1">
     <div class="panel">
-      <h2 class="subtitle" id="go-title">THE NIGHT WINS</h2>
-      <div class="text-box center">
-        <div class="go-cause"><svg class="chip big"><use id="go-cause-img" href="#ch-ghost"/></svg><p id="go-cause"></p></div>
-        <p class="go-score" id="go-score">0</p>
-        <p class="go-new" id="go-new">NEW BEST!</p>
-        <div id="go-gap">
-          <div class="bar"><b id="go-gap-bar"></b></div>
-          <p class="go-line" id="go-gap-text"></p>
+      <h2 class="subtitle" id="go-title"></h2>
+      <div class="scroll">
+        <div class="text-box center">
+          <div class="go-cause"><svg class="chip big" aria-hidden="true"><use id="go-cause-img" href="#ch-ghost"/></svg><p id="go-cause"></p></div>
+          <p class="go-score" id="go-score"></p>
+          <p class="go-difficulty" id="go-difficulty"></p>
+          <p class="go-new" id="go-new" data-t="newBest"></p>
+          <div id="go-gap">
+            <div class="bar"><b id="go-gap-bar"></b></div>
+            <p class="go-line" id="go-gap-text"></p>
+          </div>
+          <div class="go-stats" id="go-run"></div>
+          <div id="go-namerow">
+            <p data-t="askName"></p>
+            <div class="name-line">
+              <input id="go-name" class="name-input" maxlength="16" autocomplete="off" data-label="playerLabel">
+              <button type="button" id="btn-savename" class="menu-btn small" data-t="saveName"></button>
+            </div>
+          </div>
         </div>
-        <div class="go-stats" id="go-run"></div>
-        <div id="go-namerow">
-          <p>Enter your name for the leaderboard:</p>
-          <div class="name-line">
-            <input id="go-name" class="name-input" maxlength="16" placeholder="unnamed" autocomplete="off" aria-label="Your name">
-            <button id="btn-savename" class="menu-btn small">SAVE</button>
+        <div class="text-box badge-line" id="go-badge"></div>
+        <div class="text-box center" id="go-install" hidden>
+          <p data-t="installOffer"></p>
+          <div class="btn-pair">
+            <button type="button" class="menu-btn small" id="btn-install-now" data-t="installNow"></button>
+            <button type="button" class="menu-btn small back" id="btn-install-later" data-t="later"></button>
           </div>
         </div>
       </div>
-      <div class="text-box badge-line" id="go-badge"></div>
-      <button class="menu-btn primary" id="btn-again"><svg class="ico"><use href="#ic-retry"/></svg> PLAY AGAIN</button>
-      <div class="btn-pair">
-        <button class="menu-btn" id="btn-share"><svg class="ico"><use href="#ic-share"/></svg> SHARE</button>
-        <button class="menu-btn back" data-nav="menu"><svg class="ico"><use href="#ic-back"/></svg> MENU</button>
+      <div class="end">
+        <button type="button" class="menu-btn primary wide" id="btn-again"><svg class="ico" aria-hidden="true"><use href="#ic-retry"/></svg> <span data-t="again"></span></button>
+        <button type="button" class="menu-btn" id="btn-share"><svg class="ico" aria-hidden="true"><use href="#ic-share"/></svg> <span data-t="share"></span></button>
+        <button type="button" class="menu-btn back" data-nav="menu"><svg class="ico" aria-hidden="true"><use href="#ic-back"/></svg> <span data-t="menu"></span></button>
       </div>
     </div>
   </section>
 
 </div>
 
-<div id="toasts" role="status" aria-live="polite"></div>
+<div class="overlay" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+  <div class="panel pause-panel">
+    <h2 class="subtitle" id="dialog-title"></h2>
+    <div class="scroll"><p class="text-box" id="dialog-text"></p></div>
+    <div class="end"><button type="button" class="menu-btn" id="btn-dialog-close"><svg class="ico" aria-hidden="true"><use href="#ic-check"/></svg> <span data-t="close"></span></button></div>
+  </div>
+</div>
 
-<script src="game.js"></script>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript>Tap the Ghost needs JavaScript.</noscript>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

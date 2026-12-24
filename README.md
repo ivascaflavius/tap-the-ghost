@@ -1,93 +1,74 @@
-# 👻 Tap the Ghost
+![Tap the Ghost: a haunted manor under a full moon, with a creature in every window](art/cover.png)
 
-A spooky whack-a-mole arcade game set around a haunted manor on a starry night. Creatures pop up in the windows — tap the bad ones, spare the good ones, and see how deep into the endless night you can survive.
+# Tap the Ghost
 
-**▶️ Play it live: [https://ivascaflavius.github.io/tap-the-ghost](https://ivascaflavius.github.io/tap-the-ghost)**
+A spooky arcade game in a haunted manor: tap the bad guys, spare the good ones, and see how long you last.
 
-This is a web remake of *Zap the Ghost*, an Android game I built with AndEngine, published in 2012, and delisted in 2016. Same idea, new name, and no app store required — it runs in any modern browser on desktop, tablet, or phone. The remake was designed by me and built with AI-assisted coding (Claude Code).
+### [▶ Play it now](https://ivascaflavius.github.io/tap-the-ghost/)
+
+Nothing to download and no account. It runs in the browser on phones, tablets and computers, in English and Romanian, and you can install it from there to play offline.
 
 ## How to play
 
-The night never ends. Creatures appear in the manor's windows, wait a moment for your reaction, then retreat — and the longer you survive, the faster they come. Late in the night they start showing up in pairs. The game ends when you run out of lives. First-time players get a short guided run.
+Creatures look out of the manor's windows, wait a moment, then leave. The longer you last, the faster they come. You have **3 lives**, and the night ends when they run out. Your first night starts with a short guided round.
 
-| Action | Result |
+| What happens | Result |
 |---|---|
-| Tap a **bad guy** (ghost, vampire, werewolf, pumpkin, zombie, witch) | **+3 points** × combo |
-| Tap one quickly | **PERFECT** — **+2 bonus** × combo |
-| Let a bad guy escape untapped | **−1 point**, combo breaks |
-| Let **3 bad guys escape in a row** | the ghosts overwhelm you — **lose a life** |
-| Tap a **good guy** (dog, cat, rabbit, panda) | **lose a life**, combo breaks |
-| Let a good guy leave safely | **+1 point** |
-| Tap an empty window | combo breaks |
+| Tap a **bad guy** (ghost, vampire, werewolf, pumpkin, zombie, witch) | **+3** × combo |
+| Tap one quickly | **PERFECT**: **+2** more × combo |
+| A bad guy escapes | **−1**, combo lost |
+| **3 bad guys escape in a row** | **Lose a life** |
+| Tap a **good guy** (dog, cat, rabbit, panda) | **Lose a life**, combo lost |
+| A good guy leaves safely | **+1** |
+| Tap an empty window | Combo lost |
 
-You have **3 lives**.
+Bad guys tapped in a row build the **combo**: ×2 at 5, ×3 at 10, ×4 at 20, ×5 at 35.
 
-### Combo
+**Tricks.** Ghosts fade in and out, zombies take two taps, werewolves are quick, vampires fly to another window, and witches pose as cats until you notice the yellow eyes.
 
-Consecutive bad-guy taps build a streak: **×2 at 5**, **×3 at 10**, **×4 at 20**, **×5 at 35**.
+**Rare visitors.** The golden ghost is worth +10 but gone in a blink. The heart fairy gives a life back. The bomb is best left alone.
 
-### Creature tricks
+**Night events.** In a blackout only eyes show: slanted is bad, round is good. A ghost rush brings bad guys only. A blood moon doubles your points.
 
-As the night goes on, the residents start showing their personalities:
+## Ways to play
 
-- **Ghost** — fades in and out
-- **Zombie** — slow, but takes two taps
-- **Werewolf** — quick, and quicker still under a blood moon
-- **Vampire** — turns into a bat and flits to another window
-- **Witch** — poses as a cat first; the yellow eyes give her away
-- **Pumpkin** — just grins
+- **Relaxed, Normal or Fast**, each with its own best scores
+- **Daily Night:** the same creatures in the same order for everyone, new every day
+- **13 badges** that unlock zap effects and decorations for the manor
 
-### Rare visitors
+## Good to know
 
-- **Golden ghost** — +10 points (× combo), but it only lingers for a blink.
-- **Heart fairy** — tap her to win back a lost life (at most 3 visits a night).
-- **Bomb** — looks tappable. Is not. Let it fizzle out instead.
+- Scores, badges and settings stay on your device. The game sends nothing, and has no ads or tracking.
+- **Keyboard:** `1 2 3` / `Q W E` / `A S D` / `Z X C` match the windows from top to bottom. `Esc` or `P` pauses.
+- **Less motion & flash** in Settings calms the picture. It follows your device at first.
+- This is a quick game of looking and tapping, so it can't be played with a screen reader. The menus work with one.
 
-### Night events
+## Run it yourself
 
-- **Blackout** — the lights go out and only eyes show. Slanted eyes are bad, round eyes are good.
-- **Ghost rush** — bad guys only, and lots of them.
-- **Blood moon** — double points.
+There's no build step. Serve the folder with any web server:
 
-### Daily Night
-
-One special night per day, with the same creatures in the same order for everyone. Play as often as you like, keep your best, and share the result.
-
-### Keyboard
-
-`1 2 3` / `Q W E` / `A S D` / `Z X C` match the windows from top to bottom. `Esc` or `P` pauses.
-
-## Features
-
-- 👻 Hand-drawn SVG characters and icons — identical on every platform, with blinks, shocked faces and smug getaways
-- 🏚️ A living manor behind every screen — it glows as your combo grows and falls apart as you lose lives
-- 🌘 The moon crosses the sky through five moods, from Dusk to the Dead of night
-- 📱 No letterboxing: phones zoom in on the house, wide screens show more of the grounds
-- 🔊 All audio synthesized live with the Web Audio API — music, ambience, character voices, thunder — zero audio files, with separate music and effects volume
-- 📊 Lifetime stats, 13 badges, and unlockable zap effects and manor decorations
-- 🏆 Local leaderboard and Daily Night history, persisted in `localStorage`
-- ♿ Keyboard play and a "less motion & flash" mode (follows your system setting by default)
-- ⏸️ Fair pausing — creatures hide while paused, and come back after a 3-2-1
-- 📳 Optional haptic feedback on supported devices (Android)
-- 📥 Installable, and works offline
-- 🚫 Zero dependencies, zero build step — plain HTML, CSS, and JavaScript
-
-## Running locally
-
-It's a static site, so any web server will do:
-
-```sh
+```bash
 python3 -m http.server 4173
-# then open http://localhost:4173
 ```
 
-Or just open `index.html` directly in your browser (offline install needs a web server).
+Then open <http://localhost:4173>. Opening `index.html` by double-clicking doesn't work, because browsers don't load modules that way. Local copies skip the offline worker, so you always see your latest edit. Add `?sw` to the address to try it.
 
-## Tech
+The tests need Node 22 or newer:
 
-- Vanilla JavaScript (no frameworks, no libraries)
-- Inline SVG scene and sprite sheet with CSS animations
-- Web Audio API for procedural sound effects and ambience
-- A seeded random generator, so each Daily Night is the same for everyone
-- A small network-first service worker for offline play
-- `localStorage` for settings, leaderboard, stats, and badges
+```bash
+npm test
+```
+
+How it all works is in [SPEC.md](SPEC.md).
+
+## Publishing
+
+Every push to `main` runs the tests and then publishes to GitHub Pages. This needs **Settings > Pages > Source** set to **GitHub Actions** once.
+
+## Credits
+
+An idea by [Flavius Ivașca](https://github.com/ivascaflavius), expanded and built using AI. It's a remake of *Zap the Ghost*, his Android game from 2012. Every drawing and sound is made by the game's own code.
+
+## License
+
+[MIT](LICENSE). Use it, change it and share it.

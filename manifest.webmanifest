@@ -1,7 +1,7 @@
 {
   "name": "Tap the Ghost",
   "short_name": "Tap the Ghost",
-  "description": "A spooky tap-the-bad-guys arcade game set in a haunted manor.",
+  "description": "A spooky arcade game in a haunted manor: tap the bad guys, spare the good ones.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

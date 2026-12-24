@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- The cover, made from the game's own drawings. Serve the folder, open this
+     page at 1280 × 640 and take a picture of it as art/cover.png. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Tap the Ghost: cover</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  html, body { width: 1280px; height: 640px; background: #04050d; }
+  * { animation-play-state: paused !important; transition: none !important; }
+  #cover { position: absolute; inset: 0; overflow: hidden; }
+  #scene { position: absolute; inset: 0; width: 1280px; height: 640px; }
+  .win .char { transform: none !important; animation: none !important; }
+  .cloud { opacity: .5; }
+  h1 {
+    position: absolute; left: 66px; top: 176px; font: normal 158px/0.98 Impact, Anton, "Arial Black", sans-serif; letter-spacing: 4px;
+    text-transform: uppercase; color: #ffd75e; text-shadow: 5px 5px 0 #6b5312, 0 0 60px rgba(255, 215, 94, .35);
+  }
+  h1 small { display: block; font-size: .56em; letter-spacing: 6px; color: #e8f6f8; text-shadow: 4px 4px 0 #1a2438; }
+  p { position: absolute; left: 70px; top: 436px; font: 32px/1.35 "Trebuchet MS", "Segoe UI", "Open Sans", sans-serif; color: #cfeaf0; text-shadow: 0 2px 6px #000; }
+</style>
+<body data-screen="cover">
+<div id="cover"></div>
+<script type="module">
+  const page = new DOMParser().parseFromString(await (await fetch('../index.html')).text(), 'text/html');
+  document.querySelector('#cover').append(page.querySelector('#spritesheet'), page.querySelector('#scene'));
+  document.querySelector('#cover').insertAdjacentHTML('beforeend', '<h1><small>Tap the</small>Ghost</h1><p>Tap the bad guys.<br>Spare the good ones.</p>');
+  // The same scatter of bushes, stars and cracks every time.
+  const { seeded } = await import('../js/rules.js');
+  Math.random = seeded(20121031);
+  const { buildScene } = await import('../js/scene.js');
+  const { buildWindows, windows, dress, setState } = await import('../js/windows.js');
+  buildScene();
+  buildWindows(() => {});
+  const scene = document.querySelector('#scene');
+  scene.setAttribute('viewBox', '-500 84 1440 720');
+  scene.dataset.stage = 2;
+  scene.dataset.lives = 3;
+  scene.style.setProperty('--glow', 0.12);
+  document.querySelector('#moon').style.transform = 'translate(70px, 205px) scale(1.25)';
+  const cast = { 0: 'vampire', 1: 'golden', 2: 'cat', 3: 'ghost', 4: 'witch', 5: 'werewolf', 6: 'zombie', 7: 'panda', 8: 'pumpkin', 9: 'rabbit', 10: 'ghost', 11: 'dog' };
+  for (const [i, who] of Object.entries(cast)) {
+    dress(windows[i], who, who === 'golden' ? ['special', 'sp-golden', 'settled'] : ['settled']);
+    setState(windows[i], 'open');
+    windows[i].face.querySelector('.lids')?.remove();
+  }
+  document.querySelector('#decor-pumpkins').classList.add('on');
+  document.body.dataset.ready = 'yes';
+</script>
+</body>
+</html>

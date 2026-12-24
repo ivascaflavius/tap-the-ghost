@@ -1,0 +1,11 @@
+{
+  "name": "tap-the-ghost",
+  "version": "2.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A spooky arcade game in a haunted manor: tap the bad guys, spare the good ones.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

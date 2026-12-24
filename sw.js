@@ -1,33 +1,71 @@
-'use strict';
+// sw.js
+// Makes the app installable and playable offline. One build is saved as a
+// whole and used as a whole, so files of two versions never mix. A new build
+// is saved in the background and waits; the page says when to switch
+// (js/updates.js), which it only does from the menu.
+//
+// Publishing replaces BUILD, which is what makes the browser see an update.
+// tests/release.test.js checks that FILES is complete.
 
-/* Offline support. Network first, so a new release shows up on the next visit;
-   the cache is only used when the network isn't there. */
-const PREFIX = 'tap-the-ghost-';
-const CACHE = `${PREFIX}v1`;
-const FILES = ['./', 'index.html', 'style.css', 'game.js', 'manifest.webmanifest',
-  'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const BUILD = 'dev';
+const PREFIX = 'tap-the-ghost-'; // other apps share this github.io address, and so the same cache storage
+const CACHE = PREFIX + BUILD;
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+const FILES = [
+  './',
+  'index.html',
+  'style.css',
+  'manifest.webmanifest',
+  'icons/icon.svg',
+  'icons/icon-180.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'js/dom.js',
+  'js/effects.js',
+  'js/errors.js',
+  'js/game.js',
+  'js/main.js',
+  'js/navigation.js',
+  'js/phone.js',
+  'js/rewards.js',
+  'js/rules.js',
+  'js/scene.js',
+  'js/screens.js',
+  'js/sound.js',
+  'js/store.js',
+  'js/text.js',
+  'js/updates.js',
+  'js/version.js',
+  'js/windows.js',
+  'js/text/en.js',
+  'js/text/ro.js',
+];
+
+self.addEventListener('install', (event) => {
+  // 'reload' goes past the browser's own cache, which may hold older files.
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })))));
 });
 
-self.addEventListener('activate', (e) => {
-  // only our own old caches: other projects can share this origin on GitHub Pages
-  e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys()
+    .then((names) => Promise.all(names.filter((name) => name.startsWith(PREFIX) && name !== CACHE).map((name) => caches.delete(name))))
     .then(() => self.clients.claim()));
 });
 
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    try {
-      const res = await fetch(e.request);
-      if (res.ok) e.waitUntil(cache.put(e.request, res.clone()));
-      return res;
-    } catch {
-      return (await cache.match(e.request, { ignoreSearch: true })) ?? Response.error();
-    }
-  })());
+// Another open tab may be in the middle of something, still using the old files.
+self.addEventListener('message', (event) => {
+  if (event.data !== 'switch') return;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((tabs) => {
+    const alone = tabs.filter((tab) => tab.url.startsWith(self.registration.scope)).length <= 1;
+    event.ports[0]?.postMessage(alone);
+    return alone && self.skipWaiting();
+  }));
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return; // other sites are never saved
+  event.respondWith(caches.open(CACHE)
+    .then((cache) => cache.match(request.mode === 'navigate' ? './' : request, { ignoreSearch: true }))
+    .then((saved) => saved || fetch(request)));
 });
